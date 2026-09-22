@@ -1,6 +1,6 @@
 # BongoCat Mic
 
-基于 [ayangweb/BongoCat](https://github.com/ayangweb/BongoCat) 的麦克风口型增强版本，让桌面猫咪随着你的说话音量开合嘴巴。
+基于 [ayangweb/BongoCat](https://github.com/ayangweb/BongoCat) 的麦克风口型增强版本，让预设的猫猫随着说话音量开合嘴巴。
 
 本项目是社区修改版，**不是 ayangweb/BongoCat 官方版本**。在原项目键盘、鼠标、手柄互动功能的基础上，新增本地麦克风驱动口型，目前主要适配 `standard`、`keyboard`、`gamepad` 三个内置默认模型。
 
