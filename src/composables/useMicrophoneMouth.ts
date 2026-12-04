@@ -67,7 +67,7 @@ export function useMicrophoneMouth() {
 
   function update(ticker: Ticker) {
     const now = performance.now()
-    const active = showMouth.value && state.active && now - lastUpdate < 1500
+    const active = state.active && now - lastUpdate < 1500
     if (active && state.talking) {
       lastSpeaking = now
       lastAudibleTarget = mouthTarget(state.volume, state.threshold, true)
@@ -81,6 +81,13 @@ export function useMicrophoneMouth() {
     // elapsedMS is real frame time, unaffected by Pixi speed or its deltaMS cap.
     openness.value = smoothMouth(openness.value, target, ticker.elapsedMS ?? ticker.deltaMS)
     mouthPose.value = selectMouthPose(openness.value, mouthPose.value)
+
+    // Imported models: drive the model's own Live2D mouth instead of the PNG overlay.
+    if (!showMouth.value) {
+      const max = live2d.getParameterValueRange('ParamMouthOpenY')?.max
+      if (typeof max === 'number') live2d.setParameterValue('ParamMouthOpenY', openness.value * max)
+      return
+    }
 
     const frame = live2d.getOverlayFrame()
     // A transient missing draw is not a model change. Keep both binding and style.
