@@ -5,11 +5,10 @@ import { computed, onMounted, onUnmounted, watch } from 'vue'
 
 import { useMicrophone } from '@/composables/useMicrophone'
 import { useModelStore } from '@/stores/model'
-import { mouthProfileKey } from '@/utils/mouthProfiles'
 
 const { enabled, devices, selectedDevice, setEnabled, selectDevice, active, pending, volume, threshold, talking, error } = useMicrophone()
 const modelStore = useModelStore()
-const supported = computed(() => mouthProfileKey(modelStore.currentModel) !== null)
+const supported = computed(() => Boolean(modelStore.currentModel))
 const deviceOptions = computed(() => [
   { value: 'default', label: '系统默认麦克风' },
   ...devices.value.filter(device => device.deviceId && device.deviceId !== 'default').map((device, index) => ({
@@ -76,7 +75,7 @@ onUnmounted(() => {
         wrap
       >
         <span class="text-3.5 font-medium">开启口型</span>
-        <span class="text-2.5 text-error">*仅限默认的三个模型和有嘴部部件的模型</span>
+        <span class="text-2.5 text-error">*导入的模型需要 ParamMouthOpenY 参数 / modelos importados precisam de ParamMouthOpenY</span>
       </Flex>
       <Switch
         :checked="enabled"
